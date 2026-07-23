@@ -4,14 +4,13 @@ const fs = require('fs');
 const path = require('path');
 const compression = require('compression');
 const crypto = require('crypto');
-const { fetch, Agent, ProxyAgent } = require('undici');
+const { fetch, Agent } = require('undici');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Connection pool for outbound requests to game server
-const gameAgent = new ProxyAgent({
-  uri: 'http://VN12143:wIbO5m9I@14.225.66.253:53795',
+const gameAgent = new Agent({
   connect: { timeout: 10000 },
   keepAliveTimeout: 30000,
   keepAliveMaxTimeout: 60000,
